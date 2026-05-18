@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-pixel: "Press Start 2P", cursive;
+  --font-mono: "VT323", monospace;
+}
+
+body {
+  @apply bg-black text-cyan-400 overflow-hidden font-mono;
+}
+
+/* Custom glow utility based on pure cyan/magenta */
+.neon-glow-primary {
+  text-shadow: 0 0 5px rgba(0, 255, 255, 0.8), 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+.neon-glow-accent {
+  box-shadow: 0 0 15px rgba(255, 0, 255, 0.6), inset 0 0 10px rgba(255, 0, 255, 0.4);
+}
+
+.neon-glow-cyan {
+  box-shadow: 0 0 12px rgba(0, 255, 255, 0.8), inset 0 0 8px rgba(0, 255, 255, 0.5);
+}
+
+.neon-text-accent {
+  text-shadow: 0 0 8px rgba(255, 0, 255, 0.8);
+}
+
+/* Scanlines overlay */
+.scanlines {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0) 50%,
+    rgba(0, 0, 0, 0.25) 50%,
+    rgba(0, 0, 0, 0.25)
+  );
+  background-size: 100% 4px;
+  pointer-events: none;
+}
+
+/* Screen tear animation */
+.screen-tear {
+  animation: tear 4s infinite steps(1);
+}
+
+@keyframes tear {
+  0% { transform: skew(0deg, 0deg); }
+  3% { transform: skew(3deg, 0deg) translate(-5px, 0); }
+  6% { transform: skew(-5deg, 0deg) translate(10px, 0); }
+  9% { transform: skew(0deg, 0deg); }
+  50% { transform: skew(0deg, 0deg); }
+  52% { transform: skew(-3deg, 0deg) translate(-2px, 0); }
+  54% { transform: skew(0deg, 0deg); }
+  100% { transform: skew(0deg, 0deg); }
+}
+
+/* Glitch effect */
+.glitch-text {
+  position: relative;
+  display: inline-block;
+  font-family: "Press Start 2P", cursive;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.8;
+}
+
+.glitch-text::before {
+  color: #0ff; /* pure cyan */
+  z-index: -1;
+  animation: glitch-anim-1 2.5s infinite linear alternate-reverse;
+}
+
+.glitch-text::after {
+  color: #f0f; /* pure magenta */
+  z-index: -2;
+  animation: glitch-anim-2 3s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim-1 {
+  0% { clip-path: inset(20% 0 80% 0); transform: translate(-3px, 2px); }
+  20% { clip-path: inset(60% 0 10% 0); transform: translate(3px, -2px); }
+  40% { clip-path: inset(40% 0 50% 0); transform: translate(-3px, 3px); }
+  60% { clip-path: inset(80% 0 5% 0); transform: translate(3px, -3px); }
+  80% { clip-path: inset(10% 0 70% 0); transform: translate(-2px, 2px); }
+  100% { clip-path: inset(30% 0 50% 0); transform: translate(2px, -2px); }
+}
+
+@keyframes glitch-anim-2 {
+  0% { clip-path: inset(10% 0 60% 0); transform: translate(3px, -2px); }
+  20% { clip-path: inset(30% 0 20% 0); transform: translate(-3px, 2px); }
+  40% { clip-path: inset(70% 0 10% 0); transform: translate(3px, -3px); }
+  60% { clip-path: inset(20% 0 50% 0); transform: translate(-3px, 3px); }
+  80% { clip-path: inset(50% 0 30% 0); transform: translate(2px, -2px); }
+  100% { clip-path: inset(5% 0 80% 0); transform: translate(-2px, 2px); }
+}
